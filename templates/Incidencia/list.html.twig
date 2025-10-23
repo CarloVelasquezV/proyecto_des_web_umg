@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+{% block title %}Incidencias{% endblock %}
+{% block body %}
+  <div class="level">
+    <div class="level-left">
+      <h1 class="title">Incidencias</h1>
+      <a class="button is-primary" href="{{ path('incidencia_new') }}" style="margin-left:1rem;">Nueva Incidencia</a>
+    </div>
+  </div>
+
+  <table class="table is-fullwidth is-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Jugador</th>
+        <th>Partido</th>
+        <th>Fecha Incidencia</th>
+        <th>Fecha Suspensión</th>
+        <th>Tipo</th>
+        <th>Detalle</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in incidencias %}
+        <tr>
+          <td>{{ i.incidencia_id }}</td>
+          <td>
+            {% set nombre = (i.jugador_nombre ?: '') ~ (i.jugador_nombre_complemento ? ' ' ~ i.jugador_nombre_complemento : '') ~ ' ' ~ (i.jugador_apellido_1 ?: '') ~ ' ' ~ (i.jugador_apellido_2 ?: '') %}
+            {{ nombre|trim ?: 'Jugador ID ' ~ i.jugador_id }}
+          </td>
+          <td>
+            {% set partidoLabel = (i.equipo_local_nombre ?: 'ID ' ~ i.equipo_local_id) ~ ' - ' ~ (i.equipo_visitante_nombre ?: 'ID ' ~ i.equipo_visitante_id) %}
+            {{ partidoLabel }}{% if i.jornada_fecha_hora %} | {{ i.jornada_fecha_hora|date('Y-m-d H:i') }}{% endif %}
+          </td>
+          <td>{{ i.fecha_hora ? i.fecha_hora|date('Y-m-d H:i') : '-' }}</td>
+          <td>{{ i.fecha_hora_suspencion ? i.fecha_hora_suspencion|date('Y-m-d H:i') : '-' }}</td>
+          <td>{{ i.tipo_nombre ?: ('Tipo ID ' ~ i.tipo_id) }}</td>
+          <td>{{ i.detalle ?: '-' }}</td>
+          <td>
+            <form method="post" action="{{ path('incidencia_delete', {'id': i.incidencia_id}) }}" style="display:inline" onsubmit="return confirm('Desactivar incidencia?');">
+              <button class="button is-small is-danger" type="submit">Desactivar</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8">No hay incidencias activas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

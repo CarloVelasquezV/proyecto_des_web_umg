@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+{% block title %}Lista jugadores por árbitro{% endblock %}
+{% block body %}
+  <h1 class="title">Lista jugadores por árbitro</h1>
+
+  <table class="table is-fullwidth is-striped">
+    <thead>
+      <tr>
+        <th>Foto</th>
+        <th>Jugador</th>
+        <th>Suspensión</th>
+        <th>Equipo</th>
+        <th>Jornada</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        {% set nombre = (r.nombre ?: '') ~ (r.nombre_complemento ? ' ' ~ r.nombre_complemento : '') ~ ' ' ~ (r.apellido_1 ?: '') ~ ' ' ~ (r.apellido_2 ?: '') %}
+        <tr>
+          <td>
+            {% if r.fotografia %}
+              <img src="{{ r.fotografia }}" alt="foto" style="height:48px;width:48px;object-fit:cover;border-radius:4px;">
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td>{{ nombre|trim ?: 'Jugador ID ' ~ r.jugador_id }}</td>
+          <td>
+            {% if r.fecha_suspension %}
+              Suspendido hasta {{ r.fecha_suspension|date('Y-m-d H:i') }}
+            {% else %}
+              No
+            {% endif %}
+          </td>
+          <td>{{ r.equipo_nombre ?: ('Equipo ' ~ r.equipo_id) }}</td>
+          <td>{{ r.jornada_fecha_hora ? r.jornada_fecha_hora|date('Y-m-d H:i') : ('Jornada ' ~ r.jornada_id) }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No se encontraron registros para el árbitro seleccionado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a class="button" href="{{ path('reporte_equipos_jugadores_por_arbitro') }}">Nueva consulta</a>
+{% endblock %}

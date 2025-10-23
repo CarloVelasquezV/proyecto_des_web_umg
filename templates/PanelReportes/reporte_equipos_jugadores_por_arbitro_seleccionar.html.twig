@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% block title %}Reporte por Árbitro{% endblock %}
+{% block body %}
+  <h1 class="title">Reporte por Árbitro</h1>
+
+  <form method="get" action="{{ path('reporte_equipos_jugadores_por_arbitro') }}">
+    <div class="field">
+      <label class="label">Árbitro</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="arbitro_id" required>
+            <option value="">-- seleccionar árbitro --</option>
+            {% for a in arbitros %}
+              {% set nombreArb = (a.NOMBRE ?: '') ~ (a.NOMBRE_COMPLEMENTO ? ' ' ~ a.NOMBRE_COMPLEMENTO : '') ~ ' ' ~ (a.APELLIDO_1 ?: '') ~ ' ' ~ (a.APELLIDO_2 ?: '') %}
+              <option value="{{ a.arbitro_id }}" {% if a.arbitro_id == arbitroId %}selected{% endif %}>{{ nombreArb|trim }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="control">
+        <button class="button is-primary" type="submit">Generar lista</button>
+      </div>
+    </div>
+  </form>
+{% endblock %}

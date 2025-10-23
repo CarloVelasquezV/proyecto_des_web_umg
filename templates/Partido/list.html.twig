@@ -1,0 +1,72 @@
+{# templates/Partido/list.html.twig #}
+{% extends 'base.html.twig' %}
+{% block title %}Partidos{% endblock %}
+{% block body %}
+  <div class="level">
+    <div class="level-left">
+      <h1 class="title">Partidos</h1>
+      <a class="button is-primary" href="{{ path('partido_new') }}" style="margin-left:1rem;">Nuevo Partido</a>
+    </div>
+  </div>
+
+  <table class="table is-fullwidth is-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Local</th>
+        <th>Visitante</th>
+        <th>Árbitro</th>
+        <th>Jornada</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in partidos %}
+        <tr>
+          <td>{{ p.partido_id }}</td>
+
+          <td>
+            {% if p.equipo_local_nombre %}
+              {{ p.equipo_local_nombre }}
+            {% else %}
+              ID {{ p.equipo_local_id }}
+            {% endif %}
+          </td>
+
+          <td>
+            {% if p.equipo_visitante_nombre %}
+              {{ p.equipo_visitante_nombre }}
+            {% else %}
+              ID {{ p.equipo_visitante_id }}
+            {% endif %}
+          </td>
+
+          <td>
+            {% set arb = (p.arbitro_nombre ?: '') ~ (p.arbitro_nombre_complemento ? ' ' ~ p.arbitro_nombre_complemento : '') ~ ' ' ~ (p.arbitro_apellido_1 ?: '') ~ ' ' ~ (p.arbitro_apellido_2 ?: '') %}
+            {% if arb|trim %}
+              {{ arb|trim }}
+            {% else %}
+              Árbitro ID {{ p.arbitro_id }}
+            {% endif %}
+          </td>
+
+          <td>
+            {% if p.jornada_fecha_hora %}
+              {{ p.jornada_fecha_hora|date('Y-m-d H:i') }}
+            {% else %}
+              Jornada ID {{ p.jornada_id }}
+            {% endif %}
+          </td>
+
+          <td>
+            <form method="post" action="{{ path('partido_delete', {'id': p.partido_id}) }}" style="display:inline" onsubmit="return confirm('Desactivar partido?');">
+              <button class="button is-small is-danger" type="submit">Desactivar</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">No hay partidos activos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

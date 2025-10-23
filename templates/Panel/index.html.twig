@@ -1,0 +1,109 @@
+{# templates/Panel/index.html.twig #}
+{% extends 'base.html.twig' %}
+{% block title %}Panel{% endblock %}
+{% block body %}
+  <h1 class="title">Panel</h1>
+
+  <div class="columns is-multiline">
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Personas</h2>
+        <p>Listado y gestión de personas.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('persona_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('persona_new') }}">Crear persona</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Equipos</h2>
+        <p>Listado y gestión de equipos.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('equipo_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('equipo_new') }}">Crear equipo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Jugadores</h2>
+        <p>Listado y gestión de jugadores.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('jugador_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('jugador_new') }}">Crear jugador</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Árbitros</h2>
+        <p>Listado y gestión de árbitros.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('arbitro_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('arbitro_new') }}">Crear árbitro</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Jornadas</h2>
+        <p>Listado y gestión de jornadas.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('jornada_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('jornada_new') }}">Crear jornada</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Partidos</h2>
+        <p>Listado y gestión de partidos.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('partido_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('partido_new') }}">Crear partido</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Goles</h2>
+        <p>Listado y gestión de goles.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('gol_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('gol_new') }}">Crear gol</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Tipos de Incidencia</h2>
+        <p>Listado y gestión de tipos de incidencias.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('incidencia_tipo_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('incidencia_tipo_new') }}">Crear tipo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Incidencias</h2>
+        <p>Listado y gestión de incidencias.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('incidencia_list') }}">Ver listado</a>
+          <a class="button is-primary" href="{{ path('incidencia_new') }}">Crear incidencia</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

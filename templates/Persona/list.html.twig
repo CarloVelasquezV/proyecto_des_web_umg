@@ -1,0 +1,83 @@
+{# templates/Persona/list.html.twig #}
+{% extends 'base.html.twig' %}
+{% block title %}Listado de Personas{% endblock %}
+{% block body %}
+  <div class="level">
+    <div class="level-left">
+      <div class="level-item">
+        <h1 class="title">Listado de Personas</h1>
+      </div>
+      <div class="level-item">
+        <a class="button is-primary" href="{{ path('persona_new') }}">Nueva Persona</a>
+      </div>
+    </div>
+
+    <div class="level-right">
+      <div class="level-item">
+        <form method="get" action="{{ path('persona_list') }}">
+          <div class="field has-addons">
+            <div class="control">
+              <input class="input" type="search" name="q" value="{{ app.request.get('q') }}" placeholder="Buscar por nombre o apellido">
+            </div>
+            <div class="control">
+              <button class="button is-info" type="submit">Buscar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <table class="table is-fullwidth is-striped is-hoverable">
+    <thead>
+      <tr>
+        <th style="width:60px;">ID</th>
+        <th>Foto</th>
+        <th>Nombre</th>
+        <th>Apellidos</th>
+        <th>Fecha Nac.</th>
+        <th style="width:180px;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in personas %}
+        <tr>
+          <td class="has-text-weight-semibold">{{ p.getId() }}</td>
+          <td>
+            {% if p.getFotografia() %}
+              <figure class="image is-48x48">
+                <img src="{{ asset(p.getFotografia()) }}" alt="foto {{ p.getNombre() }}" style="object-fit:cover;">
+              </figure>
+            {% else %}
+              <span class="tag is-light">sin foto</span>
+            {% endif %}
+          </td>
+          <td>
+            <div>{{ p.getNombre() }}{% if p.getNombreComplemento() %} {{ p.getNombreComplemento() }} {% endif %}</div>
+          </td>
+          <td>{{ (p.getApellido_1() ?: '') ~ ' ' ~ (p.getApellido_2() ?: '') }}</td>
+          <td>
+            {% if p.getFechaNacimiento() %}
+              {{ p.getFechaNacimiento()|date('Y-m-d') }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td>
+            <div class="buttons">
+              <a class="button is-small is-info" href="{{ path('persona_edit', {'id': p.getId()}) }}">Editar</a>
+
+              <form method="post" action="{{ path('persona_delete', {'id': p.getId()}) }}" style="display:inline" onsubmit="return confirm('Confirmar desactivar a {{ p.getNombre() }}?');">
+                <button class="button is-small is-danger" type="submit">Desactivar</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="6" class="has-text-centered">No hay personas activas.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

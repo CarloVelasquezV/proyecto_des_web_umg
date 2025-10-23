@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Listado de Tipos{% endblock %}
+
+{% block body %}
+  <h1 class="title">Listado de Tipos</h1>
+  <a class="button is-primary" href="{{ path('incidencia_tipo_new') }}">Nuevo Tipo</a>
+  <table class="table is-fullwidth is-striped">
+    <thead>
+      <tr><th>ID</th><th>Tipo</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for t in tipos %}
+        <tr>
+          <td>{{ t.id }}</td>
+          <td>{{ t.tipo }}</td>
+          <td>
+            <form method="post" action="{{ path('tipo_delete', {'id': t.id}) }}" style="display:inline" onsubmit="return confirm('Confirmar desactivar?');">
+              <button class="button is-danger is-small" type="submit">Desactivar</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3">No hay tipos de incidencia activos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

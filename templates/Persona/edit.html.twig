@@ -1,0 +1,66 @@
+{# templates/Persona/edit.html.twig #}
+{% extends 'base.html.twig' %}
+{% block title %}Editar Persona{% endblock %}
+{% block body %}
+  <h1 class="title">Editar Persona</h1>
+
+  <form method="post" action="{{ path('persona_edit', {'id': persona.getId()}) }}" enctype="multipart/form-data">
+    <div class="field">
+      <label class="label">Nombre *</label>
+      <div class="control">
+        <input class="input" type="text" name="NOMBRE" required maxlength="50" value="{{ persona.getNombre() }}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Nombre Complemento</label>
+      <div class="control">
+        <input class="input" type="text" name="NOMBRE_COMPLEMENTO" maxlength="100" value="{{ persona.getNombreComplemento() }}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Apellido 1</label>
+      <div class="control">
+        <input class="input" type="text" name="APELLIDO_1" maxlength="50" value="{{ persona.getApellido_1() }}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Apellido 2</label>
+      <div class="control">
+        <input class="input" type="text" name="APELLIDO_2" maxlength="50" value="{{ persona.getApellido_2() }}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Fecha de Nacimiento</label>
+      <div class="control">
+        <input class="input" type="datetime-local" name="FECHA_NACIMIENTO" value="{{ fechaValue }}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Fotografía actual</label>
+      <div class="control">
+        {% if persona.getFotografia() %}
+            <img src="{{ asset(persona.getFotografia()) }}" alt="foto" style="max-height:120px; display:block; margin-bottom:0.5rem;">
+            <label class="checkbox">
+            <input type="checkbox" name="BORRAR_FOTO"> Eliminar fotografía actual
+            </label>
+        {% else %}
+            <div>-</div>
+        {% endif %}
+        <input class="input" type="file" name="FOTOGRAFIA" accept="image/*">
+        <p class="help">Subir nueva foto reemplazará la anterior. Se guardará como GUID_nombre.ext</p>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:1rem;">
+      <div class="control">
+        <button class="button is-primary" type="submit">Guardar cambios</button>
+        <a class="button" href="{{ path('persona_list') }}">Cancelar</a>
+      </div>
+    </div>
+  </form>
+{% endblock %}

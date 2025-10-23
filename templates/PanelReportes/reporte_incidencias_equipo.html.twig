@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}Reporte Incidencias por Equipo{% endblock %}
+{% block body %}
+  <h1 class="title">Reporte Incidencias por Equipo</h1>
+
+  <table class="table is-fullwidth is-striped">
+    <thead>
+      <tr>
+        <th>Jugador</th>
+        <th>Árbitro</th>
+        <th>Tipo insidencia</th>
+        <th>Detalle</th>
+        <th>Fecha hora</th>
+        <th>Suspensión hasta</th>
+        <th>Jornada</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{r.NOMBRE_COMPLETO_JUGADOR}}</td>
+          <td>{{r.NOMBRE_COMPLETO_ARBITRO}}</td>
+          <td>{{r.TIPO}}</td>
+          <td>{{r.DETALLE}}</td>
+          <td>{{r.FECHA_HORA}}</td>
+          <td>
+            {% if r.FECHA_HORA_SUSPENCION %}
+              Suspendido hasta {{ r.FECHA_HORA_SUSPENCION|date('Y-m-d H:i') }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td>{{ r.FECHA_HORA_JORNADA|date('Y-m-d H:i') }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No se encontraron registros para el equipo seleccionado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a class="button" href="{{ path('reporte_incidencias_equipo') }}">Nueva consulta</a>
+{% endblock %}

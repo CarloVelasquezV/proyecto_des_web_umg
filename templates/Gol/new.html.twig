@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nuevo Gol{% endblock %}
+{% block body %}
+  <h1 class="title">Registrar Gol</h1>
+
+  <form method="post" action="{{ path('gol_new') }}">
+    <div class="field">
+      <label class="label">Partido</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="PARTIDO_ID" required>
+            <option value="">-- seleccionar partido --</option>
+            {% for p in partidos %}
+              {% set jornadaLabel = p.jornada_fecha_hora ? (p.jornada_fecha_hora|date('Y-m-d H:i')) : p.jornada_id %}
+              {% set partidoLabel = (p.equipo_local_nombre ?: 'ID ' ~ p.equipo_local_id) ~ ' - ' ~ (p.equipo_visitante_nombre ?: 'ID ' ~ p.equipo_visitante_id) ~ ' | ' ~ jornadaLabel %}
+              <option value="{{ p.partido_id }}">{{ partidoLabel }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Jugador</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="JUGADOR_ID" required>
+            <option value="">-- seleccionar jugador --</option>
+            {% for j in jugadores %}
+              {% set nombre = (j.NOMBRE ?: '') ~ (j.NOMBRE_COMPLEMENTO ? ' ' ~ j.NOMBRE_COMPLEMENTO : '') ~ ' ' ~ (j.APELLIDO_1 ?: '') ~ ' ' ~ (j.APELLIDO_2 ?: '') %}
+              <option value="{{ j.jugador_id }}">{{ nombre|trim }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Fecha y hora del gol</label>
+      <div class="control">
+        <input class="input" type="datetime-local" name="FECHA_HORA">
+      </div>
+      <p class="help">Si se deja en blanco se usará la fecha/hora actual.</p>
+    </div>
+
+    <div class="field" style="margin-top:1rem;">
+      <div class="control">
+        <button class="button is-primary" type="submit">Registrar Gol</button>
+        <a class="button" href="{{ path('gol_list') }}">Cancelar</a>
+      </div>
+    </div>
+  </form>
+{% endblock %}

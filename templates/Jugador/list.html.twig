@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% block title %}Jugadores{% endblock %}
+{% block body %}
+  <div class="level">
+    <div class="level-left">
+      <h1 class="title">Jugadores</h1>
+      <a class="button is-primary" href="{{ path('jugador_new') }}" style="margin-left:1rem;">Nuevo Jugador</a>
+    </div>
+  </div>
+
+  <table class="table is-fullwidth is-striped">
+    <thead><tr><th>ID</th><th>Persona</th><th>Equipo</th><th>Acciones</th></tr></thead>
+    <tbody>
+      {% for j in jugadores %}
+        <tr>
+          <td>{{ j.jugador_id }}</td>
+          <td>
+            {{ j.NOMBRE }}
+            {% if j.NOMBRE_COMPLEMENTO %} {{ j.NOMBRE_COMPLEMENTO }}{% endif %} 
+            {% if j.APELLIDO_1         %} {{ j.APELLIDO_1         }}{% endif %} 
+            {% if j.APELLIDO_1         %} {{ j.APELLIDO_2         }}{% endif %}
+          </td>
+          <td>{{ j.EQUIPO_NOMBRE }}</td>
+          <td>
+            <form method="post" action="{{ path('jugador_delete', {'id': j.jugador_id}) }}" style="display:inline" onsubmit="return confirm('Desactivar jugador?');">
+              <button class="button is-small is-danger" type="submit">Desactivar</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No hay jugadores activos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

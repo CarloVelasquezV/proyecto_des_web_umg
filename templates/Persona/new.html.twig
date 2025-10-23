@@ -1,0 +1,57 @@
+{# templates/Persona/new.html.twig #}
+{% extends 'base.html.twig' %}
+{% block title %}Nueva Persona{% endblock %}
+{% block body %}
+  <h1 class="title">Crear Persona</h1>
+
+  <form method="post" action="{{ path('persona_new') }}" enctype="multipart/form-data">
+    <div class="field">
+      <label class="label">Nombre *</label>
+      <div class="control">
+        <input class="input" type="text" name="NOMBRE" required maxlength="50">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Nombre Complemento</label>
+      <div class="control">
+        <input class="input" type="text" name="NOMBRE_COMPLEMENTO" maxlength="100">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Apellido 1</label>
+      <div class="control">
+        <input class="input" type="text" name="APELLIDO_1" maxlength="50">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Apellido 2</label>
+      <div class="control">
+        <input class="input" type="text" name="APELLIDO_2" maxlength="50">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Fecha de Nacimiento</label>
+      <div class="control">
+        <input class="input" type="datetime-local" name="FECHA_NACIMIENTO">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Fotografía (imagen)</label>
+      <div class="control">
+        <input class="input" type="file" name="FOTOGRAFIA" accept="image/*">
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:1rem;">
+      <div class="control">
+        <button class="button is-primary" type="submit">Guardar</button>
+        <a class="button" href="{{ path('persona_list') }}">Volver</a>
+      </div>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Listado de Equipos{% endblock %}
+
+{% block body %}
+  <h1 class="title">Listado de Equipos</h1>
+  <a class="button is-primary" href="{{ path('equipo_new') }}">Nuevo Equipo</a>
+  <table class="table is-fullwidth is-striped" style="margin-top:1rem;">
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for e in equipos %}
+        <tr>
+          <td>{{ e.id }}</td>
+          <td>{{ e.nombre }}</td>
+          <td>
+            <form method="post" action="{{ path('equipo_delete', {'id': e.id}) }}" style="display:inline" onsubmit="return confirm('Confirmar desactivar?');">
+              <button class="button is-danger is-small" type="submit">Desactivar</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3">No hay equipos activos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

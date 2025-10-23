@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block title %}Reporte goleadores{% endblock %}
+{% block body %}
+  <h1 class="title">Reporte goleadores</h1>
+
+  <table class="table is-fullwidth is-striped">
+    <thead>
+      <tr>
+        <th>Jugador</th>
+        <th>Goles</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{r.NOMBRE_COMPLETO_JUGADOR}}</td>
+          <td>{{r.GOLES}}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No se encontraron registros de goles.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a class="button" href="{{ path('reporte_goleadores') }}">Nueva consulta</a>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nuevo Jugador{% endblock %}
+{% block body %}
+  <h1 class="title">Asignar Persona como Jugador</h1>
+
+  <form method="post" action="{{ path('jugador_new') }}">
+    <div class="field">
+      <label class="label">Persona (menor de 18, sin equipo/árbitro)</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="PERSONA_ID" required>
+            <option value="">-- seleccionar --</option>
+            {% for p in personas %}
+              <option value="{{ p.ID }}">{{ p.NOMBRE }} {{ p.APELLIDO_1 }} {{ p.APELLIDO_2 }} ({{ p.FECHA_NACIMIENTO? p.FECHA_NACIMIENTO|date('Y') : '' }})</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Equipo</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="EQUIPO_ID" required>
+            <option value="">-- seleccionar equipo --</option>
+            {% for e in equipos %}
+              <option value="{{ e.ID }}">{{ e.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:1rem;">
+      <div class="control">
+        <button class="button is-primary" type="submit">Asignar</button>
+        <a class="button" href="{{ path('jugador_list') }}">Volver</a>
+      </div>
+    </div>
+  </form>
+{% endblock %}

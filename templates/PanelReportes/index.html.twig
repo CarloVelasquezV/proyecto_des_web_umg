@@ -1,0 +1,51 @@
+{# templates/PanelReportes/index.html.twig #}
+{% extends 'base.html.twig' %}
+{% block title %}Panel de reportes{% endblock %}
+{% block body %}
+  <h1 class="title">Panel de reportes</h1>
+
+  <div class="columns is-multiline">
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Jugadores - Arbitro</h2>
+        <p>Reporte.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('reporte_equipos_jugadores_por_arbitro') }}">Reporte</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Incidencias por equipo/usuario</h2>
+        <p>Reporte.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('reporte_incidencias_equipo') }}">Reporte</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Goleadores</h2>
+        <p>Reporte.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('reporte_goleadores') }}">Reporte</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="column is-one-third">
+      <div class="box">
+        <h2 class="subtitle">Información de jugador</h2>
+        <p>Reporte.</p>
+        <div class="buttons" style="margin-top:1rem;">
+          <a class="button is-link" href="{{ path('reporte_informacion_jugador') }}">Reporte</a>
+        </div>
+      </div>
+    </div>
+    
+
+  </div>
+{% endblock %}

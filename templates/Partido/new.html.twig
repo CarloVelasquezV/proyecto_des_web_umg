@@ -1,0 +1,72 @@
+{# templates/Partido/new.html.twig #}
+{% extends 'base.html.twig' %}
+{% block title %}Nuevo Partido{% endblock %}
+{% block body %}
+  <h1 class="title">Crear Partido</h1>
+
+  <form method="post" action="{{ path('partido_new') }}">
+    <div class="field">
+      <label class="label">Jornada</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="JORNADA_ID" required>
+            <option value="">-- seleccionar jornada --</option>
+            {% for j in jornadas %}
+              <option value="{{ j.id }}">{{ j.fechaHora ? j.fechaHora|date('Y-m-d H:i') : j.id }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Equipo local</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="EQUIPO_ID_LOCAL" required>
+            <option value="">-- seleccionar equipo local --</option>
+            {% for e in equipos %}
+              <option value="{{ e.ID }}">{{ e.NOMBRE ?? e.nombre ?? e.ID }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Equipo visitante</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="EQUIPO_ID_VISITANTE" required>
+            <option value="">-- seleccionar equipo visitante --</option>
+            {% for e in equipos %}
+              <option value="{{ e.ID }}">{{ e.NOMBRE ?? e.nombre ?? e.ID }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Árbitro</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="ARBITRO_ID" required>
+            <option value="">-- seleccionar árbitro --</option>
+            {% for a in arbitros %}
+              {% set nombreCompleto = (a.NOMBRE ?: '') ~ (a.NOMBRE_COMPLEMENTO ? ' ' ~ a.NOMBRE_COMPLEMENTO : '') ~ ' ' ~ (a.APELLIDO_1 ?: '') ~ ' ' ~ (a.APELLIDO_2 ?: '') %}
+                <option value="{{ a.arbitro_id }}">{{ nombreCompleto|trim }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:1rem;">
+      <div class="control">
+        <button class="button is-primary" type="submit">Crear Partido</button>
+        <a class="button" href="{{ path('partido_list') }}">Cancelar</a>
+      </div>
+    </div>
+  </form>
+{% endblock %}

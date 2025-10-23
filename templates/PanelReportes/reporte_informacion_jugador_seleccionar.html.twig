@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+{% block title %}Reporte información jugador{% endblock %}
+{% block body %}
+  <h1 class="title">Reporte información jugador</h1>
+
+  <form method="get" action="{{ path('reporte_informacion_jugador') }}">
+
+
+    <div class="field">
+      <label class="label">Jugador</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="JUGADOR_ID">
+            <option value="">-- seleccionar jugador --</option>
+            {% for j in jugadores %}
+              {% set nombre = (j.NOMBRE ?: '') ~ (j.NOMBRE_COMPLEMENTO ? ' ' ~ j.NOMBRE_COMPLEMENTO : '') ~ ' ' ~ (j.APELLIDO_1 ?: '') ~ ' ' ~ (j.APELLIDO_2 ?: '') %}
+              <option value="{{ j.jugador_id }}">{{ nombre|trim }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="control">
+        <button class="button is-primary" type="submit">Generar lista</button>
+      </div>
+    </div>
+  </form>
+{% endblock %}

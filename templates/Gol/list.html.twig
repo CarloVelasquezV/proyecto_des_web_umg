@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% block title %}Goles{% endblock %}
+{% block body %}
+  <div class="level">
+    <div class="level-left">
+      <h1 class="title">Goles</h1>
+      <a class="button is-primary" href="{{ path('gol_new') }}" style="margin-left:1rem;">Nuevo Gol</a>
+    </div>
+  </div>
+
+  <table class="table is-fullwidth is-striped">
+    <thead>
+      <tr><th>ID</th><th>Jugador</th><th>Partido</th><th>Fecha Hora</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for g in goles %}
+        <tr>
+          <td>{{ g.gol_id }}</td>
+          <td>
+            {% set nombre = (g.jugador_nombre ?: '') ~ (g.jugador_nombre_complemento ? ' ' ~ g.jugador_nombre_complemento : '') ~ ' ' ~ (g.jugador_apellido_1 ?: '') ~ ' ' ~ (g.jugador_apellido_2 ?: '') %}
+            {{ nombre|trim ?: 'Jugador ID ' ~ g.jugador_id }}
+          </td>
+          <td>
+            {% set partidoLabel = (g.equipo_local_nombre ?: 'ID ' ~ g.equipo_local_id) ~ ' - ' ~ (g.equipo_visitante_nombre ?: 'ID ' ~ g.equipo_visitante_id) %}
+            {{ partidoLabel }}{% if g.jornada_fecha_hora %} | {{ g.jornada_fecha_hora|date('Y-m-d H:i') }}{% endif %}
+          </td>
+          <td>{{ g.fecha_hora ? g.fecha_hora|date('Y-m-d H:i') : '-' }}</td>
+          <td>
+            <form method="post" action="{{ path('gol_delete', {'id': g.gol_id}) }}" style="display:inline" onsubmit="return confirm('Desactivar gol?');">
+              <button class="button is-small is-danger" type="submit">Desactivar</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No hay goles registrados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

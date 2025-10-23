@@ -1,17 +1,77 @@
+{# templates/base.html.twig #}
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}Mi App{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <style>
+    .navbar-brand .app-name { font-weight:700; }
+    .content-wrapper { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar is-light" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="{{ path('panel') }}">
+        <span class="app-name">ProyectoDesWeb</span>
+      </a>
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNav">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </a>
+    </div>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    <div id="mainNav" class="navbar-menu">
+      <div class="navbar-start">
+        <a class="navbar-item" href="{{ path('panel') }}">Panel</a>
+        <a class="navbar-item" href="{{ path('persona_list') }}">Personas</a>
+        <a class="navbar-item" href="{{ path('equipo_list') }}">Equipos</a>
+        <a class="navbar-item" href="{{ path('jugador_list') }}">Jugadores</a>
+        <a class="navbar-item" href="{{ path('arbitro_list') }}">Arbitros</a>
+        <a class="navbar-item" href="{{ path('jornada_list') }}">Jornadas</a>
+        <a class="navbar-item" href="{{ path('partido_list') }}">Partidos</a>
+        <a class="navbar-item" href="{{ path('gol_list') }}">Goles</a>
+        <a class="navbar-item" href="{{ path('incidencia_tipo_list') }}">Tipos de Incidencia</a>
+        <a class="navbar-item" href="{{ path('incidencia_list') }}">Incidencias</a>
+        <a class="navbar-item" href="{{ path('panel_reportes') }}">Reportes</a>
+      </div>
+
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <div class="buttons">
+            {# <a class="button is-light" href="{{ path('persona_new') }}">Crear persona</a> #}
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section content-wrapper">
+    <div class="container">
+      {% for label, messages in app.flashes %}
+        {% for msg in messages %}
+          <div class="notification is-info">{{ msg }}</div>
+        {% endfor %}
+      {% endfor %}
+
+      {% block body %}{% endblock %}
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const burgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+      if (burgers.length > 0) {
+        burgers.forEach( el => {
+          el.addEventListener('click', () => {
+            const target = el.dataset.target;
+            const menu = document.getElementById(target);
+            el.classList.toggle('is-active');
+            if (menu) menu.classList.toggle('is-active');
+          });
+        });
+      }
+    });
+  </script>
+</body>
 </html>

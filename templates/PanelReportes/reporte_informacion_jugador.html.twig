@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% block title %}Reporte información de jugador{% endblock %}
+{% block body %}
+  <h1 class="title">Reporte información de jugador</h1>
+
+  <table class="table is-fullwidth is-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Jugador</th>
+        <th>Fecha de nacimiento</th>
+        <th>Edad</th>
+        <th>Fotografia</th>
+        <th>Equipo</th>
+        <th>Goles totales</th>
+        <th>Incidencias totales</th>
+        <th>Suspenciones totales</th>
+        <th>Partidos totales</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{r.JUGADOR_ID}}</td>
+          <td>{{r.NOMBRE_COMPLETO_JUGADOR}}</td>
+          <td>{{r.FECHA_NACIMIENTO}}</td>
+          <td>{{r.EDAD}}</td>
+          <td>{% if r.FOTOGRAFIA %}
+              <img src="{{ asset( r.FOTOGRAFIA) }}" alt="foto" style="height:48px;width:48px;object-fit:cover;border-radius:4px;">
+            {% else %}
+              -
+            {% endif %}</td>
+          <td>{{r.EQUIPO}}</td>
+          <td>{{r.GOLES_TOTALES}}</td>
+          <td>{{r.INCIDENCIAS_TOTALES}}</td>
+          <td>{{r.SUSPENCIONES_TOTALES}}</td>
+          <td>{{r.PARTIDOS_TOTALES}}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No se encontraron datos del jugador.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a class="button" href="{{ path('reporte_informacion_jugador') }}">Nueva consulta</a>
+{% endblock %}

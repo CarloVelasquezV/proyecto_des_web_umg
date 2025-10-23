@@ -1,0 +1,27 @@
+<?php
+// src/Entity/Jornada.php
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: "App\Repository\JornadaRepository")]
+#[ORM\Table(name: "jornada")]
+class Jornada
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: "integer")]
+    private ?int $ID = null;
+
+    #[ORM\Column(type: "datetime", options: ["default" => "CURRENT_TIMESTAMP"])]
+    private ?\DateTimeInterface $FECHA_HORA = null;
+
+    #[ORM\Column(type: "boolean", options: ["default" => 1])]
+    private bool $ACTIVO = true;
+
+    public function getId(): ?int { return $this->ID; }
+    public function getFechaHora(): ?\DateTimeInterface { return $this->FECHA_HORA; }
+    public function setFechaHora(?\DateTimeInterface $FECHA_HORA): self { $this->FECHA_HORA = $FECHA_HORA; return $this; }
+    public function isActivo(): bool { return $this->ACTIVO; }
+    public function setActivo(bool $ACTIVO): self { $this->ACTIVO = $ACTIVO; return $this; }
+}

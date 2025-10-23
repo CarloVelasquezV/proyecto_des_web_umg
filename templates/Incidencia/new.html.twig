@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nueva Incidencia{% endblock %}
+{% block body %}
+  <h1 class="title">Registrar Incidencia</h1>
+
+  <form method="post" action="{{ path('incidencia_new') }}">
+    <div class="field">
+      <label class="label">Partido</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="PARTIDO_ID" required>
+            <option value="">-- seleccionar partido --</option>
+            {% for p in partidos %}
+              {% set jornadaLabel = p.jornada_fecha_hora ? (p.jornada_fecha_hora|date('Y-m-d H:i')) : p.jornada_id %}
+              {% set partidoLabel = (p.equipo_local_nombre ?: 'ID ' ~ p.equipo_local_id) ~ ' - ' ~ (p.equipo_visitante_nombre ?: 'ID ' ~ p.equipo_visitante_id) ~ ' | ' ~ jornadaLabel %}
+              <option value="{{ p.partido_id }}">{{ partidoLabel }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Jugador</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="JUGADOR_ID" required>
+            <option value="">-- seleccionar jugador --</option>
+            {% for j in jugadores %}
+              {% set nombre = (j.NOMBRE ?: '') ~ (j.NOMBRE_COMPLEMENTO ? ' ' ~ j.NOMBRE_COMPLEMENTO : '') ~ ' ' ~ (j.APELLIDO_1 ?: '') ~ ' ' ~ (j.APELLIDO_2 ?: '') %}
+              <option value="{{ j.jugador_id }}">{{ nombre|trim }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Tipo de incidencia</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="TIPO_ID" required>
+            <option value="">-- seleccionar tipo --</option>
+            {% for t in tipos %}
+              <option value="{{ t.ID }}">{{ t.TIPO }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Fecha y hora de la incidencia</label>
+      <div class="control">
+        <input class="input" type="datetime-local" name="FECHA_HORA">
+      </div>
+      <p class="help">Si se deja en blanco se usará la fecha/hora actual (no puede ser futura).</p>
+    </div>
+
+    <div class="field">
+      <label class="label">Fecha y hora suspensión (opcional, debe ser futura)</label>
+      <div class="control">
+        <input class="input" type="datetime-local" name="FECHA_HORA_SUSPENCION">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Detalle</label>
+      <div class="control">
+        <textarea class="textarea" name="DETALLE" maxlength="1000"></textarea>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:1rem;">
+      <div class="control">
+        <button class="button is-primary" type="submit">Registrar</button>
+        <a class="button" href="{{ path('incidencia_list') }}">Cancelar</a>
+      </div>
+    </div>
+  </form>
+{% endblock %}

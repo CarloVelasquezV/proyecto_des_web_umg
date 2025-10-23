@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nuevo Tipo{% endblock %}
+
+{% block body %}
+  <h1 class="title">Crear Tipo</h1>
+  <form method="post" action="{{ path('incidencia_tipo_new') }}">
+    <div class="field">
+      <label class="label">Tipo</label>
+      <div class="control">
+        <input class="input" type="text" name="tipo" required maxlength="255">
+      </div>
+    </div>
+    <div class="field">
+      <div class="control">
+        <button class="button is-primary" type="submit">Guardar</button>
+        <a class="button" href="{{ path('incidencia_tipo_list') }}">Volver</a>
+      </div>
+    </div>
+  </form>
+{% endblock %}
